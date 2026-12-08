@@ -26,6 +26,12 @@ Headline naming changed more than anything else. It went from company names in t
 
 Past subjects run 29–78 characters, with a median of 54, and follow three patterns: the week's big theme for open-source AI, one striking number, or the biggest story as a question. The preview text was "Brought to you by Sentient Foundation" until the 20 November issue, which listed its three lead stories instead. Both are written up for the skill in `field-notes-formatter/references/issue-and-subject-lines.md`.
 
+### What the best-opened subjects share
+
+The editor flagged the four subjects with the highest open rates: "Amazon goes open source, Jensen is back as NVIDIA CEO" (the issue after 20 November), "What happens to open source after Jensen?", "Open-Source AI Is Just 2 Months Away From the Frontier" and "Money Moves To Open Source AI". Of the 19 subjects sent so far, they are the only ones that are both 55 characters or fewer (they run 29–54) and carry a concrete hook: a name readers know, a number or money. Every subject over 55 characters missed the top, including ones with strong news ("DeepSeek raises $15B", "45x cheaper than Opus 5"). The ones built on a metaphor or a mood ("singularity speedrun", "Summer Has Arrived") also missed, however short. Capitalization made no difference. This became the subject-line rule in the skill.
+
+This rests on four issues, and three of them are the most recent, so list growth may account for part of their lead. Recording each issue's open rate would let the rule be checked again as issues come in.
+
 ## What editing changes
 
 Comparing 93 draft items from 10 issues with their published versions shows what the editing pass does. 77 of 93 items were edited, 53 of them heavily. Items got shorter, from a median of 60 words to 55: 51 got shorter, and only 4 got longer. 28 headlines changed, and 20 dates were corrected, mostly by one day.

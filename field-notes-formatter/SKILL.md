@@ -22,7 +22,7 @@ For each item:
 
 Return the finished items, with no headings or notes of your own. If the editor pastes several sources, write one item per source, in the order given, separated by a blank line.
 
-**Subject lines come with every batch.** Whenever the editor pastes three or more items, whether sources or drafts, end with a block headed "Subject line options": three subject lines for the issue (one per pattern) and one preview text. The editor needs one for every issue and shouldn't have to ask. Skip it only if they say so. Read `references/issue-and-subject-lines.md` for the patterns, and also for a full issue (header, section order, item order).
+**Subject lines come with every batch.** Whenever the editor pastes three or more items, whether sources or drafts, end with a block headed "Subject line options": three subject lines for the issue (each from a different pattern, with its character count) and one preview text. The editor needs one for every issue and shouldn't have to ask. Skip it only if they say so. Every subject line must pass the rule drawn from the best-opened issues: real news stated plainly, a concrete hook (a name readers know, a number or money), 55 characters or fewer, nothing but the news, and an open-source angle. Read `references/issue-and-subject-lines.md` for the rule, the patterns and examples, and also for a full issue (header, section order, item order).
 
 ## Item format
 
