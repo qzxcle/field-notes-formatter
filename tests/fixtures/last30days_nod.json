@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.4",
+  "query": "n8n Nod",
+  "generated_at": "2026-11-20T15:00:00Z",
+  "window_days": 30,
+  "source_status": {
+    "github": "ok",
+    "hackernews": "ok",
+    "polymarket": "no-results",
+    "reddit": "ok",
+    "x": "ok",
+    "youtube": "timeout"
+  },
+  "freshness_verdicts": [],
+  "clusters": [
+    {"title": "n8n releases Nod", "summary": "", "sources": ["x", "github", "reddit"], "engagement_total": 5400}
+  ],
+  "results": [
+    {
+      "candidate_id": "c1",
+      "title": "Introducing Nod, a standalone open-source personal agent",
+      "source": "x",
+      "url": "https://x.com/n8n_io/status/2120431328458076315",
+      "published_at": "2026-11-11",
+      "summary": "Nod runs on your own computer with a sandboxed VM and browser.",
+      "engagement": {"likes": 3200, "reposts": 410},
+      "relevance_score": 0.93,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c2",
+      "title": "Is n8n teasing a local personal agent called Nod?",
+      "source": "x",
+      "url": "https://x.com/someleaker/status/2119852518405046272",
+      "published_at": "2026-11-09",
+      "summary": "Screenshot of an unreleased repo.",
+      "engagement": {"likes": 85},
+      "relevance_score": 0.51,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c3",
+      "title": "n8n-io/nod",
+      "source": "github",
+      "url": "https://github.com/n8n-io/nod/",
+      "published_at": "2026-11-11T17:05:00Z",
+      "summary": "Nod: your personal agent. Apache-2.0.",
+      "engagement": {"stars": 14200},
+      "relevance_score": 0.88,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c4",
+      "title": "n8n just open-sourced Nod, thoughts?",
+      "source": "reddit",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/abc123/n8n_just_opensourced_nod/",
+      "published_at": "2026-11-12",
+      "summary": "Discussion thread.",
+      "engagement": {"score": 640, "num_comments": 120},
+      "relevance_score": 0.7,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c5",
+      "title": "n8n launches Nod, an open-source rival to closed personal agents",
+      "source": "grounding",
+      "url": "https://techcrunch.com/2026/11/12/n8n-nod-personal-agent/",
+      "published_at": "2026-11-12T15:00:00Z",
+      "summary": "TechCrunch coverage of the launch.",
+      "engagement": {},
+      "relevance_score": 0.66,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c6",
+      "title": "Show HN: Nod - an open-source personal agent from n8n",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=46000001",
+      "published_at": "2026-11-11",
+      "summary": "",
+      "engagement": {"points": 512, "num_comments": 230},
+      "relevance_score": 0.72,
+      "cluster": 0
+    },
+    {
+      "candidate_id": "c7",
+      "title": "Node.js 26 released",
+      "source": "x",
+      "url": "https://x.com/nodejs/status/2119000000000000000",
+      "published_at": "2026-11-07",
+      "summary": "Unrelated release.",
+      "engagement": {"likes": 900},
+      "relevance_score": 0.2
+    },
+    {
+      "candidate_id": "c8",
+      "title": "Nod is out and it's great",
+      "source": "x",
+      "url": "https://twitter.com/fan/status/2120766037816246272",
+      "summary": "Late-night reaction.",
+      "engagement": {"likes": 40},
+      "relevance_score": 0.4,
+      "cluster": 0
+    }
+  ],
+  "usage": null
+}

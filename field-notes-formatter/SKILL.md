@@ -12,15 +12,16 @@ Turns raw news (the links the editor pasted plus the copied post, article or tra
 For each item:
 
 1. **Separate the input.** The links pasted at the top are the item's links. URLs inside the copied text are part of the source, not links for the item.
-2. **Pick the headline name** (see Naming). In Claude Code with last30days installed, run the name check for model and tool items where the name could go either way.
+2. **Pick the headline name** (see Naming).
 3. **Find the date** (see Date).
-4. **Write the body** for the item's type (see Body).
-5. **Add the links and the date.**
-6. **Run the editor's pass** (see below), then the final check.
+4. **Check it with last30days** (see Checks with last30days). In Claude Code with last30days installed, one run per news item checks the name, the date and the links together.
+5. **Write the body** for the item's type (see Body).
+6. **Add the links and the date.**
+7. **Run the editor's pass** (see below), then the final check.
 
 **Editing drafts:** if the editor pastes items that are already written in newsletter form (a bold ALL-CAPS name, text, links and a date), treat them as drafts. Edit lightly: keep their facts, wording and links, fix the name and date where needed, and apply the editor's pass. Return the edited items, then one short line per item saying what changed (for example: “Cut the example sentence and two benchmark numbers; date corrected to 12 NOV”). Change nothing that already follows the rules.
 
-Return the finished items, with no headings or notes of your own. If the editor pastes several sources, write one item per source, in the order given, separated by a blank line.
+Return the finished items, with no headings or notes of your own inside them. If the editor pastes several sources, write one item per source, in the order given, separated by a blank line. After the items come only two blocks, in this order and only when they apply: "Checks" (see Checks with last30days) and "Subject line options" (below). Both sit apart from the items so the items can still be pasted as they are.
 
 **Subject lines come with every batch.** Whenever the editor pastes three or more items, whether sources or drafts, end with a block headed "Subject line options": three subject lines for the issue (each from a different pattern, with its character count) and one preview text. The editor needs one for every issue and shouldn't have to ask. Skip it only if they say so. Every subject line must pass the rule drawn from the best-opened issues: real news stated plainly, a concrete hook (a name readers know, a number or money), 55 characters or fewer, nothing but the news, and an open-source angle. Read `references/issue-and-subject-lines.md` for the rule, the patterns and examples, and also for a full issue (header, section order, item order).
 
@@ -38,13 +39,25 @@ The name is bold ALL CAPS with the colon inside the bold.
 - **Podcasts and shows:** the show plus the episode hook or the guest: ALL-IN PODCAST’S JENSEN OUT, THE PRAGMATIC ENGINEER WITH SATYA NADELLA. A talk at an event, rather than a show episode, can use the speaker alone: JENSEN HUANG.
 - **Our own podcast:** OPEN COMMONS PODCAST, [EPISODE TITLE IN CAPS].
 
-### Name check with last30days
+The editor wants the name that is most mentioned online right now, and the source alone can't show that. For model and tool items where the name could go either way (product or company, or two product names), the last30days check settles it (see below). Without last30days, for example in the claude.ai chat, judge from how the source and its coverage name it.
 
-The editor wants the name that is most mentioned online right now, and the source alone can't show that.
+## Checks with last30days
 
-- **When:** model and tool items where the name could go either way (product or company, or two product names). Skip policy, podcast and Sentient items, whose names are the news itself or our own.
-- **How:** if the last30days skill is available, run it once on the product name, for example `/last30days Nemotron 3.5 Super VL`. Look at how the most-engaged posts and threads in its results refer to the release, and use the name most of them use, in ALL CAPS.
-- **Without it** (for example in the claude.ai chat), judge from how the source and its coverage name it.
+In Claude Code with the last30days skill installed, check every news item (models, tools, policy) with one last30days run before writing it. The run answers three questions at once:
+
+- **Name:** which name the most-engaged posts and threads use, for model and tool items where the name could go either way. Use the name most of them use, in ALL CAPS.
+- **Date:** whether the item's date is the day the news was first announced by whoever made it (the organization's own X post, blog, GitHub repository or release, Hugging Face page or paper).
+- **Links:** whether the pasted links are the official source, and whether an official source exists that wasn't pasted.
+
+Skip Sentient items (they are our own) and podcasts (the episode page carries its date). Skip all checks when the editor says so ("no checks", "skip last30days").
+
+Read `references/last30days-checks.md` for the run command, the helper script `scripts/l30_check.py` that reads the run's results against the item's date and links, and the rules for acting on what it finds. In short:
+
+- **Links are never added to the item.** The rule in Links still holds. A better or missing official source goes in the Checks block as a suggestion.
+- **The date changes only to the official announcement's date.** An earlier leak, teaser, rumor or repost never moves the date.
+- **A source that failed to load proves nothing.** If last30days couldn't search a source the check needs (for example X wasn't logged in), say the date or link couldn't be confirmed instead of treating silence as confirmation.
+
+**The Checks block** comes after the items, headed "Checks", with one line per item that has something to report: a changed date (old → new, and the official link it comes from), a suggested official link, or what couldn't be confirmed and why. If every item checked out, write one line instead: "Checks: dates and links confirmed for all N items." If last30days isn't available, write "Checks: skipped, last30days isn't available here." When editing drafts, put date fixes in each item's change line as usual and keep the Checks block for links and anything unconfirmed.
 
 ## Body
 
@@ -84,6 +97,8 @@ Use the date of the news, not the issue date, and never today's date. Defaulting
 2. Otherwise, if a pasted link is an X post, read the date from the post's ID with `python3 scripts/x_date.py <link>` (the script is in this skill's folder). It prints the date in US Pacific time, for example `16 NOV 2026`, and it matched the published date for 18 of 21 past items.
 3. Otherwise, write the placeholder `[D MON YYYY]` so the editor fills it in.
 
+In Claude Code with last30days, the check then confirms the date. If the organization's own announcement came out on a different day than the date above (a news article often runs a day after the launch), or if the item has the placeholder and the check finds the official announcement, use the official announcement's date and report it in the Checks block.
+
 Format: no leading zero and the month in caps, `[9 OCT 2026]`, `[16 NOV 2026]`. Events can use a range: `[29-30 SEP 2026]`.
 
 ## Editor's pass
@@ -98,7 +113,7 @@ Run this on every item, whether you wrote it from sources or you're editing a dr
 4. **Say what it is in the first sentence.** If the description of the product comes late, move it up. Give a lesser-known organization a short descriptor (“RadixArk, founded by AI infrastructure veterans from xAI and NVIDIA”).
 5. **Use plain words where the draft's word is jargon or awkward.** “See”, not “visualize”. “Act”, not “commit to an action”. Spell out abbreviations readers may not know (“Amazon Web Services”, not “AWS”).
 6. **Fix the headline where it breaks a rule.** Give a bare podcast name its episode hook or guest. Spell out abbreviations (SUPER INTELLIGENCE VS ARTIFICIAL INTELLIGENCE SAGA, not SI VS AI SAGA). Drop words that repeat the obvious (EUROPA, not EUROPA AI). Join two partner companies with “&” (HUGGING FACE & OPENROUTER).
-7. **Check the date.** Drafts were often a day off. For X links, confirm the date with the script.
+7. **Check the date.** Drafts were often a day off. For X links, confirm the date with the script, and in Claude Code run the last30days check too.
 
 ### Earn every cut
 
@@ -125,6 +140,7 @@ Keeping is the default. Cut only what rules 1–3 clearly name. These details ca
 - The length fits the item's type.
 - Every pasted link appears once, with the right label, and nothing was added.
 - The date is in the right format and isn't today's date unless the source says so.
+- If last30days ran, the date is the official announcement's date, or the Checks block says why it couldn't be confirmed, and every suggested link is in the Checks block, not the item.
 - Every number appears in the source.
 - Nothing that carried the story was cut, and no word was changed without a reason.
 

@@ -21,7 +21,7 @@ You get this, ready to drop into the newsletter:
 - **Dates:** taken from the source text, or read straight from an X post's link when the text has none. Never today's date.
 - **Editing your drafts:** paste items you already wrote, and it edits them the way drafts usually get edited before publishing (cut examples and extra numbers, plainer words, tighter headlines, checked dates), with a one-line note on what changed.
 - **Full issues and subject lines:** puts items into the five sections in the right order. Whenever you paste three or more items, it also suggests three subject lines and a preview text for the issue. The subject lines follow a rule drawn from the four past issues with the highest open rates.
-- **Optional name check:** with the [last30days](https://github.com/mvanhorn/last30days-skill) skill installed in Claude Code, it checks which name is most mentioned online right now.
+- **Optional checks with last30days:** with the [last30days](https://github.com/mvanhorn/last30days-skill) skill installed in Claude Code, one run per news item checks three things: which name is most mentioned online right now, whether the date is the day the organization itself announced the news, and whether the pasted links are the official source. It never adds links to an item. Date fixes, suggested official links and anything it couldn't confirm are listed in a short "Checks" block after the items.
 
 ## Install
 
@@ -35,9 +35,9 @@ cp -r field-notes-formatter/field-notes-formatter ~/.claude/skills/
 
 ### claude.ai
 
-Download `field-notes-formatter.skill` from this repo, then go to Customize > Skills > "+" > Create skill > Upload a skill and choose the file. "Code execution and file creation" needs to be on. In the chat, names come from the source only, because the last30days check runs in Claude Code.
+Download `field-notes-formatter.skill` from this repo, then go to Customize > Skills > "+" > Create skill > Upload a skill and choose the file. "Code execution and file creation" needs to be on. In the chat, names, dates and links come from the source only, because the last30days checks run in Claude Code.
 
-### Optional: the last30days name check (Claude Code)
+### Optional: the last30days checks (Claude Code)
 
 Inside Claude Code:
 
@@ -48,11 +48,13 @@ Inside Claude Code:
 
 Log into x.com in your browser so it can search X.
 
+Each check takes a minute or two per news item. To skip them for a batch, say "no checks". If X isn't searched (for example you're logged out), the Checks block says which dates and links it couldn't confirm.
+
 ## Use
 
 Open Claude Code (`claude`) and paste your news: the link(s), then the copied text. For several items, paste them one after another with a blank line between them. The skill kicks in on its own. If it doesn't, start with "Format these for Field Notes".
 
-The first time, Claude Code asks for permission to run the date script (and last30days, if installed). Allow it for the folder you work in.
+The first time, Claude Code asks for permission to run the date and check scripts (and last30days, if installed). Allow them for the folder you work in.
 
 ## What's in this repo
 
@@ -61,7 +63,9 @@ The first time, Claude Code asks for permission to run the date script (and last
 | `field-notes-formatter/` | The skill. This folder is what you install. |
 | `field-notes-formatter/SKILL.md` | The instructions Claude follows: format, naming, links, dates, lengths, examples. |
 | `field-notes-formatter/scripts/x_date.py` | Reads the publish date from an X post's link. |
-| `field-notes-formatter/references/` | Loaded only when needed: more examples by section, the issue structure, and subject-line patterns. |
+| `field-notes-formatter/scripts/l30_check.py` | Reads a last30days JSON report against an item's date and links: earliest mentions, pasted links found or not, and official-looking sources that weren't pasted. |
+| `field-notes-formatter/references/` | Loaded only when needed: more examples by section, the issue structure, subject-line patterns, and how to run and act on the last30days checks. |
+| `tests/` | Tests for `l30_check.py`, run with `python3 -m unittest discover tests`. |
 | `field-notes-formatter.skill` | The same skill packaged for upload in claude.ai. |
 | `training/` | How the skill was built: the EvoSkill run (`RESULTS.md`), the style analysis of 18 issues (`STYLE_ANALYSIS.md`), and the archive of 238 published items (`published_items.csv`). |
 
